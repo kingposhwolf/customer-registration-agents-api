@@ -19,8 +19,8 @@ public abstract class BaseController<T, ID, CreateDTO, UpdateDTO, ListDTO, Detai
     }
 
     @PostMapping
-    public ResponseEntity<T> create(@RequestBody CreateDTO createDTO) {
-        T entity = service.create(createDTO);
+    public ResponseEntity<DetailDTO> create(@RequestBody CreateDTO createDTO) {
+        DetailDTO entity = service.createAndMapToDetail(createDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(entity);
     }
 
@@ -37,8 +37,8 @@ public abstract class BaseController<T, ID, CreateDTO, UpdateDTO, ListDTO, Detai
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<T> update(@PathVariable ID id, @RequestBody UpdateDTO updateDTO) {
-        T entity = service.update(id, updateDTO);
+    public ResponseEntity<DetailDTO> update(@PathVariable ID id, @RequestBody UpdateDTO updateDTO) {
+        DetailDTO entity = service.updateAndMapToDetail(id, updateDTO);
         return ResponseEntity.ok(entity);
     }
 

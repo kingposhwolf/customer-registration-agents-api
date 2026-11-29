@@ -20,6 +20,7 @@ package com.kingposhwolf.com.customerregistrationagentsapi.controllers;
 import com.kingposhwolf.com.customerregistrationagentsapi.common.controllers.BaseController;
 import com.kingposhwolf.com.customerregistrationagentsapi.common.dto.QueryParamsDTO;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.input.customer.CreateCustomerDto;
+import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.customer.CustomerDetailDto;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.customer.CustomerListDto;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.paginated.PaginatedResponse;
 import com.kingposhwolf.com.customerregistrationagentsapi.models.Customer;
@@ -34,7 +35,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/customers")
-public class CustomerController extends BaseController<Customer, Long, CreateCustomerDto, CreateCustomerDto, CustomerListDto, CustomerListDto, CustomerService> {
+public class CustomerController extends BaseController<Customer, Long, CreateCustomerDto, CreateCustomerDto, CustomerListDto, CustomerDetailDto, CustomerService> {
 
     public CustomerController(CustomerService service) {
         super(service);

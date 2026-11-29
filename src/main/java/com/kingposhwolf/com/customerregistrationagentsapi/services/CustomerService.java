@@ -3,6 +3,7 @@ package com.kingposhwolf.com.customerregistrationagentsapi.services;
 import com.kingposhwolf.com.customerregistrationagentsapi.common.dto.QueryParamsDTO;
 import com.kingposhwolf.com.customerregistrationagentsapi.common.services.BaseService;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.input.customer.CreateCustomerDto;
+import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.customer.CustomerDetailDto;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.customer.CustomerListDto;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.auth.UserDetailsDto.Location;
 import com.kingposhwolf.com.customerregistrationagentsapi.dtos.output.auth.UserDetailsDto.LocationValue;
@@ -21,7 +22,7 @@ import java.util.Map;
 
 @Slf4j
 @Service
-public class CustomerService extends BaseService<Customer, Long, CreateCustomerDto, CreateCustomerDto, CustomerListDto, CustomerListDto> {
+public class CustomerService extends BaseService<Customer, Long, CreateCustomerDto, CreateCustomerDto, CustomerListDto, CustomerDetailDto> {
 
     private final WardService wardService;
     private final CustomerRepositoryCustom customerRepositoryImpl;
@@ -79,11 +80,11 @@ public class CustomerService extends BaseService<Customer, Long, CreateCustomerD
     }
 
     @Override
-    protected CustomerListDto mapEntityToDetailDTO(Customer entity) {
-        return mapToCustomerListDto(entity);
+    protected CustomerDetailDto mapEntityToDetailDTO(Customer entity) {
+        return new CustomerDetailDto(entity);
     }
 
-    private CustomerListDto mapToCustomerListDto(Customer entity) {
+    public static CustomerListDto mapToCustomerListDto(Customer entity) {
         Location location = null;
 
         if (entity.getWard() != null) {
